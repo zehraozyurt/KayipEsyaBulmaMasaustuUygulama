@@ -1,0 +1,38 @@
+﻿<Window x:Class="kayipbulma.ItemDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="İlan Detayları" Height="680" Width="450" 
+        WindowStartupLocation="CenterScreen" Background="White">
+    <Grid Margin="25">
+        <StackPanel>
+            <Border Height="220" Background="#F1F3F5" CornerRadius="15">
+                <TextBlock Text="📷" FontSize="60" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.3"/>
+            </Border>
+
+            <TextBlock x:Name="txtBaslik" FontSize="24" FontWeight="Bold" Margin="0,15,0,2"/>
+            <TextBlock x:Name="txtDetay" FontSize="14" Foreground="#666" Margin="0,0,0,15"/>
+
+            <Separator Background="#EEE" Margin="0,5"/>
+
+            <TextBlock Text="📍 Teslimat / Güvenlik Noktası" FontWeight="Bold" FontSize="13" Margin="0,10,0,3"/>
+            <TextBlock x:Name="txtTeslimNoktasi" Foreground="#2C3E50" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+            <TextBlock Text="📞 İletişim Bilgileri" FontWeight="Bold" FontSize="13" Margin="0,5,0,3"/>
+            <!-- Gizli tutulacak alan -->
+            <TextBlock x:Name="txtIletisim" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+            <TextBlock Text="📝 İlan Açıklaması" FontWeight="Bold" FontSize="13" Margin="0,5,0,3"/>
+            <TextBlock x:Name="txtAciklama" TextWrapping="Wrap" Foreground="#444" LineHeight="18" FontSize="13"/>
+
+            <!-- Duruma göre değişen buton -->
+            <Button x:Name="btnAksiyon" Content="İLETİŞİME GEÇ" Margin="0,25,0,0" Height="50" 
+                    Background="Black" Foreground="White" FontWeight="Bold" Cursor="Hand" Click="btnAksiyon_Click">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="12"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>

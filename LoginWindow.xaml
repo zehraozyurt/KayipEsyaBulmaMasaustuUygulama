@@ -1,0 +1,157 @@
+﻿<Window x:Class="kayipbulma.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BULDUK - Giriş / Kayıt"
+        Height="720" Width="450"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F7F9"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <!-- MODERN TEXTBOX STYLE -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border CornerRadius="12" Background="{TemplateBinding Background}" BorderBrush="#DDD" BorderThickness="1">
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- MODERN PASSWORD BOX STYLE -->
+        <Style x:Key="ModernPasswordBox" TargetType="PasswordBox">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border CornerRadius="12" Background="{TemplateBinding Background}" BorderBrush="#DDD" BorderThickness="1">
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ANA BUTON STYLE (SİYAH TEMA) -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="Black"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Opacity" Value="0.8"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border Margin="20" Background="White" CornerRadius="40" BorderBrush="#EEE" BorderThickness="1">
+        <Grid Margin="30,25">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- Logo/Başlık -->
+                <RowDefinition Height="*"/>
+                <!-- Form İçeriği -->
+                <RowDefinition Height="Auto"/>
+                <!-- Alt Geçiş Butonu -->
+            </Grid.RowDefinitions>
+
+            <!-- BAŞLIK BÖLÜMÜ -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                <TextBlock Text="BULDUK." FontSize="32" FontWeight="ExtraBold" HorizontalAlignment="Center" Foreground="Black"/>
+                <TextBlock x:Name="txtTitle" Text="Hesabınıza giriş yapın" Foreground="#888" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <!-- FORM ALANI -->
+            <Grid Grid.Row="1" VerticalAlignment="Center">
+
+                <!-- GİRİŞ FORMU -->
+                <StackPanel x:Name="LoginField" Visibility="Visible">
+                    <TextBlock Text="E-posta veya Telefon" FontWeight="SemiBold" Margin="0,15,0,5"/>
+                    <TextBox x:Name="txtLoginId" Style="{StaticResource ModernTextBox}"/>
+
+                    <TextBlock Text="Şifre" FontWeight="SemiBold" Margin="0,15,0,5"/>
+                    <PasswordBox x:Name="txtLoginPass" Style="{StaticResource ModernPasswordBox}"/>
+
+                    <Button Content="Giriş Yap" Style="{StaticResource PrimaryButton}" Margin="0,30,0,0"/>
+                </StackPanel>
+
+                <!-- KAYIT FORMU -->
+                <StackPanel x:Name="RegisterField" Visibility="Collapsed">
+                    <TextBlock Text="Ad Soyad" FontWeight="SemiBold" Margin="0,5,0,5"/>
+                    <TextBox x:Name="txtRegName" Style="{StaticResource ModernTextBox}"/>
+
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="E-posta" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtRegEmail" Style="{StaticResource ModernTextBox}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Telefon" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtRegPhone" Style="{StaticResource ModernTextBox}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Şifre" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <PasswordBox x:Name="txtRegPass" Style="{StaticResource ModernPasswordBox}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Şifre Tekrar" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <PasswordBox x:Name="txtRegPassConfirm" Style="{StaticResource ModernPasswordBox}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Button Content="Hesap Oluştur" Style="{StaticResource PrimaryButton}" Margin="0,25,0,0"/>
+
+                    <!-- GÜVENLİK NOTU -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+                        <TextBlock Text="🛡️" Margin="0,0,5,0"/>
+                        <TextBlock Text="Bilgileriniz uçtan uca şifrelenerek saklanır." 
+                                   FontSize="11" Foreground="#AAA" FontStyle="Italic" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- ALT GEÇİŞ BUTONU -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,5">
+                <TextBlock x:Name="txtFooter" Text="Henüz hesabınız yok mu? " Foreground="#888" FontSize="14" VerticalAlignment="Center"/>
+                <Button x:Name="btnToggle" Content="Kayıt Ol" Background="Transparent" BorderThickness="0" 
+                        Cursor="Hand" FontWeight="Bold" FontSize="14" Click="Toggle_Click"/>
+            </StackPanel>
+
+        </Grid>
+    </Border>
+</Window>
